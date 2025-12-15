@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Ticket Generator</title>
+
+  <!-- Mobile friendly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- QR Code -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+  <!-- Download as Image -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<!-- 🔰 TOP IMAGE -->
+<div class="top-images">
+  <img src="image1.jpg" alt="Top Image">
+</div>
+
+<h1>🎟️ Youth Festival Registration🎟️</h1>
+
+<div class="form">
+  <input type="text" id="name" placeholder="Participant Name">
+
+  <!-- Default Event -->
+  <input type="text" id="event" value="Youth Festival" readonly>
+
+  <!-- ✅ CORRECT DEFAULT DATE -->
+  <input type="date" id="date" value="2025-12-21" readonly><br>
+
+  <button onclick="generateTicket()">Generate Ticket</button>
+</div>
+
+<div id="ticket" class="ticket">
+
+  <!-- 🔰 Ticket Image (Centered) -->
+  <img src="image1.jpg" alt="Ticket Image" class="ticket-image">
+
+  <h3 id="tEvent"></h3>
+  <p><strong>Name:</strong> <span id="tName"></span></p>
+  <p><strong>Date:</strong> <span id="tDate"></span></p>
+  <p><strong>Ticket ID:</strong> <span id="tId"></span></p>
+
+  <div id="qrcode"></div>
+</div>
+
+<button onclick="window.print()">🖨️ Print Ticket</button>
+<button onclick="downloadTicket()">⬇️ Download Ticket/Take Screen Shot</button>
+
+<script src="script.js"></script>
+</body>
+</html>
